@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Career Details</h2>
+
+    <form action="/result" method="post">
+        
+        <label>Select Your Expected Role:</label>
+        <select name="role" required>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Web Developer">Web Developer</option>
+            <option value="Software Developer">Software Developer</option>
+        </select><br><br>
+
+        <label>Your Current Skills:</label><br>
+        <textarea name="skills" rows="4" placeholder="Enter your current skills..." required></textarea><br><br>
+
+        <button type="submit">Generate Career Path</button>
+    </form>
+</div>
+</body>
+</html>

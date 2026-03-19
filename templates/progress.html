@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Progress</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h2>Your Learning Progress</h2>
+
+<p>Completed Topics:</p>
+
+<ul>
+{% for topic in completed %}
+<li>{{ topic }}</li>
+{% endfor %}
+</ul>
+
+<h3>Progress Percentage:{{ percent }}%</h3>
+
+<canvas id="progressChart" width="400" height="200"></canvas>
+
+<script>
+
+var progress = { percent };
+
+var ctx = document.getElementById('progressChart').getContext('2d');
+
+var chart = new Chart(ctx, {
+    type: 'doughnut',
+
+    data: {
+        labels: ["Completed", "Remaining"],
+
+        datasets: [{
+            data: [progress, 100 - progress],
+            backgroundColor: [
+                "green",
+                "lightgray"
+            ]
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+
+});
+
+</script>
+
+</body>
+</html>
